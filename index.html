@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pavcon Industries | Premium Paving & Construction</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- 1. CORE VARIABLES & RESET --- */
+        :root {
+            /* Palette: Cloud Dancer, Egyptian Blue, Chilli Red */
+            --bg: #f4f4f0; 
+            --primary: #05334A; 
+            --primary-dark: #021a26;
+            --accent: #B40023; 
+            --white: #ffffff;
+            --grey-light: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background: var(--bg); 
+            color: var(--primary); 
+            overflow-x: hidden; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- 2. TYPOGRAPHY --- */
+        h1, h2, h3, h4, .logo { font-family: 'Syncopate', sans-serif; text-transform: uppercase; }
+        
+        .section-header { margin-bottom: 80px; }
+        .section-subtitle { color: var(--accent); letter-spacing: 4px; font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; display: block; }
+        .section-title { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; }
+        .section-desc { max-width: 600px; margin-top: 20px; font-size: 1.1rem; line-height: 1.6; opacity: 0.8; }
+
+        /* --- 3. PRE-LOADER --- */
+        #loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh; 
+            background: var(--primary); z-index: 9999; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: var(--white); transition: transform 0.8s ease-in-out;
+        }
+        .loader-text { font-family: 'Syncopate'; font-size: 1.5rem; letter-spacing: 5px; animation: pulse 2s infinite; }
+        .loader-bar { width: 0%; height: 2px; background: var(--accent); margin-top: 20px; transition: 0.5s; }
+
+        /* --- 4. NAVIGATION --- */
+        nav {
+            position: fixed; width: 100%; padding: 30px 5%; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.4s ease;
+        }
+        nav.scrolled {
+            padding: 15px 5%; background: rgba(5, 51, 74, 0.95);
+            backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo { font-weight: 700; color: var(--white); font-size: 1.4rem; letter-spacing: -1px; text-decoration: none; }
+        .logo span { color: var(--accent); }
+        
+        .nav-links { display: flex; align-items: center; gap: 40px; }
+        .nav-link {
+            color: var(--white); text-decoration: none; font-size: 0.8rem; 
+            letter-spacing: 2px; text-transform: uppercase; position: relative;
+            padding-bottom: 5px;
+        }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0%; 
+            height: 1px; background: var(--accent); transition: 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* --- 5. HERO SECTION --- */
+        .hero {
+            height: 100vh; position: relative; overflow: hidden;
+            display: flex; align-items: center; background: var(--primary-dark);
+        }
+        .hero-img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 110%; 
+            object-fit: cover; opacity: 0.7; 
+            transform: translateZ(0); 
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, rgba(2,26,38,0.95) 0%, rgba(5,51,74,0.3) 100%);
+            z-index: 2;
+        }
+        .hero-content {
+            position: relative; z-index: 3; width: 85%; margin: 0 auto; padding-top: 60px;
+        }
+        .hero-title {
+            font-size: clamp(2.5rem, 7vw, 6rem); color: var(--white); 
+            line-height: 0.95; margin-bottom: 30px; letter-spacing: -2px;
+        }
+        .hero-desc {
+            color: var(--white); font-weight: 300; max-width: 550px;
+            font-size: 1.15rem; margin-bottom: 50px; 
+            border-left: 3px solid var(--accent); padding-left: 25px; opacity: 0.9;
+        }
+        
+        /* Scroll Indicator */
+        .scroll-down {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            z-index: 3; color: var(--white); opacity: 0.7; animation: bounce 2s infinite;
+        }
+
+        /* --- 6. COMPONENTS (Buttons & Inputs) --- */
+        .cta-btn {
+            display: inline-block; padding: 18px 45px;
+            background: var(--accent); color: var(--white); font-weight: 700;
+            text-transform: uppercase; font-size: 0.85rem; letter-spacing: 2px;
+            border: none; cursor: pointer; transition: 0.3s; position: relative; overflow: hidden;
+            text-decoration: none;
+        }
+        .cta-btn:hover { background: var(--white); color: var(--accent); }
+        .cta-btn-outline {
+            background: transparent; border: 1px solid rgba(255,255,255,0.3); margin-left: 20px;
+        }
+        .cta-btn-outline:hover { background: var(--white); color: var(--primary); }
+
+        /* --- 7. SERVICES (Bento Grid) --- */
+        .services { padding: 120px 5%; background: var(--bg); }
+        .grid-layout {
+            display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px;
+        }
+        .service-item {
+            position: relative; height: 450px; overflow: hidden; cursor: pointer;
+            background: var(--primary-dark);
+        }
+        .item-lg { grid-column: span 8; }
+        .item-sm { grid-column: span 4; }
+
+        .service-img {
+            width: 100%; height: 100%; object-fit: cover; opacity: 0.6; 
+            transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s;
+        }
+        .service-item:hover .service-img { transform: scale(1.1); opacity: 0.3; }
+        
+        .service-info {
+            position: absolute; bottom: 0; left: 0; padding: 40px; width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        }
+        .service-info h3 { color: var(--white); font-size: 1.4rem; margin-bottom: 8px; }
+        .service-info p { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+
+        /* --- 8. STATS --- */
+        .stats { 
+            background: var(--primary); padding: 100px 5%; 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .stat-box h2 { font-size: 3.5rem; color: var(--accent); margin-bottom: 10px; }
+        .stat-box p { color: var(--white); letter-spacing: 2px; font-size: 0.8rem; opacity: 0.6; }
+
+        /* --- 9. NEW SECTION: ABOUT US --- */
+        .about-section { padding: 120px 5%; background: var(--white); display: flex; align-items: center; gap: 60px; overflow: hidden; }
+        .about-content { flex: 1; }
+        .about-image { flex: 1; height: 600px; position: relative; }
+        .about-img-file { width: 100%; height: 100%; object-fit: cover; }
+        .about-badge {
+            position: absolute; bottom: -30px; left: -30px; background: var(--primary);
+            color: var(--white); padding: 40px; width: 200px; text-align: center;
+        }
+
+        /* --- 10. NEW SECTION: PROCESS --- */
+        .process-section { padding: 120px 5%; background: var(--bg); }
+        .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-top: 60px; }
+        .process-card {
+            background: var(--white); padding: 40px; border-left: 3px solid var(--accent);
+            transition: 0.3s;
+        }
+        .process-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .process-num { font-family: 'Syncopate'; font-size: 3rem; color: rgba(5, 51, 74, 0.1); margin-bottom: 20px; }
+        .process-title { font-size: 1.2rem; margin-bottom: 15px; font-weight: 700; }
+
+        /* --- 11. NEW SECTION: PORTFOLIO GRID --- */
+        .portfolio-section { padding: 0 0 120px 0; background: var(--bg); }
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); height: 600px;
+        }
+        .gallery-item { position: relative; overflow: hidden; height: 100%; border: 1px solid var(--bg); }
+        .gallery-item img { 
+            width: 100%; height: 100%; object-fit: cover; transition: 0.5s; 
+            filter: grayscale(20%);
+        }
+        .gallery-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5,51,74,0.8); display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: 0.3s; flex-direction: column; text-align: center; color: var(--white);
+        }
+        .gallery-item:hover img { transform: scale(1.1); filter: grayscale(0%); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* --- 12. NEW SECTION: TESTIMONIALS --- */
+        .testimonials { padding: 120px 5%; background: var(--primary-dark); color: var(--white); }
+        .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px; }
+        .test-card {
+            background: rgba(255,255,255,0.05); padding: 40px; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .stars { color: var(--accent); margin-bottom: 20px; }
+        
+        /* --- 13. CONTACT FORM --- */
+        .contact-section { padding: 120px 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; background: var(--bg);}
+        .contact-info p { margin-bottom: 10px; font-size: 1.1rem; }
+        
+        .form-box {
+            background: var(--white); padding: 60px; 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08); position: relative;
+        }
+        .form-box::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--accent);
+        }
+        .input-group { position: relative; margin-bottom: 35px; }
+        .input-field {
+            width: 100%; padding: 15px 0; background: transparent; border: none;
+            border-bottom: 1px solid #ccc; outline: none; font-size: 1rem;
+            font-family: 'Outfit', sans-serif; color: var(--primary); transition: 0.3s;
+        }
+        .input-field:focus { border-bottom-color: var(--accent); }
+        .input-label {
+            position: absolute; left: 0; top: 15px; transition: 0.3s; 
+            pointer-events: none; opacity: 0.5; font-size: 1rem;
+        }
+        .input-field:focus + .input-label, 
+        .input-field:valid + .input-label { 
+            top: -10px; font-size: 0.75rem; color: var(--accent); opacity: 1; font-weight: 700; 
+        }
+
+        /* --- 14. FOOTER & UTILS --- */
+        footer { background: var(--primary-dark); padding: 80px 5% 30px; color: var(--white); }
+        .footer-grid { 
+            display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 50px; margin-bottom: 30px; 
+        }
+        .footer-link { color: rgba(255,255,255,0.5); text-decoration: none; display: block; margin-bottom: 15px; transition: 0.3s; }
+        .footer-link:hover { color: var(--accent); }
+
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+            background: #25d366; color: white; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; font-size: 28px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); z-index: 1000;
+            transition: 0.3s; text-decoration: none;
+        }
+        .wa-float:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6); }
+
+        /* Keyframes */
+        @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);} 40% {transform: translateX(-50%) translateY(-10px);} 60% {transform: translateX(-50%) translateY(-5px);} }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .item-lg, .item-sm { grid-column: span 12; }
+            .nav-links { display: none; }
+            .contact-section { grid-template-columns: 1fr; padding: 80px 5%; }
+            .about-section { flex-direction: column; }
+            .about-image { width: 100%; height: 400px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 2.8rem; }
+            .form-box { padding: 30px; }
+            .gallery-grid, .test-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-text">PAVCON INDUSTRIES</div>
+        <div class="loader-bar" id="loaderBar"></div>
+    </div>
+
+    <nav id="navbar">
+        <a href="#" class="logo">PAVCON<span>.</span></a>
+        <div class="nav-links">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#projects" class="nav-link">Portfolio</a>
+            <a href="#contact" class="cta-btn" style="padding: 12px 30px;">Estimate</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1592595896551-12b371d546d5?q=80&w=2070&auto=format&fit=crop" class="hero-img" id="parallaxImg" alt="Luxury Paved Driveway Zimbabwe">
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1000">
+                DEFINE YOUR <br><span style="color: var(--accent)">ENTRANCE.</span>
+            </h1>
+            <p class="hero-desc" data-aos="fade-up" data-aos-delay="200">
+                Zimbabwe's premier industrial partner in precision paving, construction, and high-security structural solutions. From Tynwald to Borrowdale, we build the foundations of luxury.
+            </p>
+            <div data-aos="fade-up" data-aos-delay="400">
+                <a href="#contact" class="cta-btn">Start Project</a>
+                <a href="#services" class="cta-btn cta-btn-outline">View Catalogue</a>
+            </div>
+        </div>
+        
+        <div class="scroll-down">
+            <i class="fa-solid fa-arrow-down"></i>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-box" data-aos="zoom-in">
+            <h2>15+</h2><p>YEARS IN HARARE</p>
+        </div>
+        <div class="stat-box" data-aos="zoom-in" data-aos-delay="100">
+            <h2>500+</h2><p>DRIVEWAYS PAVED</p>
+        </div>
+        <div class="stat-box" data-aos="zoom-in" data-aos-delay="200">
+            <h2>100%</h2><p>LOCAL MATERIALS</p>
+        </div>
+        <div class="stat-box" data-aos="zoom-in" data-aos-delay="300">
+            <h2>A+</h2><p>CIFOZ RATED</p>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="about-image" data-aos="fade-right">
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=2070" class="about-img-file" alt="Pavcon Construction Site">
+            <div class="about-badge">
+                <h4 style="font-size: 2rem;">100%</h4>
+                <p>ZIMBABWEAN OWNED</p>
+            </div>
+        </div>
+        <div class="about-content" data-aos="fade-left">
+            <span class="section-subtitle">WHO WE ARE</span>
+            <h2 class="section-title">BUILT ON <span style="color: var(--accent);">TRUST.</span></h2>
+            <p class="section-desc">
+                Pavcon Industries is not just a construction company; we are Zimbabwe's leader in vertical integration. We don't just lay the bricks; we manufacture them. By controlling the supply chain from the factory floor to your driveway, we ensure a level of quality control that competitors simply cannot match.
+            </p>
+            <p class="section-desc">
+                Founded in Harare with a vision to modernize the cityscape, we bring international construction standards to local residential and industrial projects.
+            </p>
+            <br>
+            <a href="#contact" class="cta-btn" style="background: var(--primary);">Meet The Team</a>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-subtitle">OUR CAPABILITIES</span>
+            <h2 class="section-title">INTEGRATED<br>CONSTRUCTION</h2>
+        </div>
+
+        <div class="grid-layout">
+            <div class="service-item item-lg" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1623164003592-0690d790757d?auto=format&fit=crop&q=80&w=2070" class="service-img" alt="Paving Blocks">
+                <div class="service-info">
+                    <h3>PREMIUM PAVING</h3>
+                    <p>Interlocking pavers, cobblestone, and industrial grade surfacing.</p>
+                </div>
+            </div>
+            
+            <div class="service-item item-sm" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1589939705384-5185138a193d?auto=format&fit=crop&q=80&w=2070" class="service-img" alt="Concrete Wall">
+                <div class="service-info">
+                    <h3>DURAWALLS</h3>
+                    <p>Pre-cast security walling systems.</p>
+                </div>
+            </div>
+            
+            <div class="service-item item-sm" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2070" class="service-img" alt="Modern Architecture">
+                <div class="service-info">
+                    <h3>ARCHITECTURE</h3>
+                    <p>Full-scale residential planning.</p>
+                </div>
+            </div>
+            
+            <div class="service-item item-lg" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=2070" class="service-img" alt="Factory Manufacturing">
+                <div class="service-info">
+                    <h3>MANUFACTURING</h3>
+                    <p>Proprietary brick and kerbstone production.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section">
+        <div class="section-header" style="text-align: center;" data-aos="fade-up">
+            <span class="section-subtitle">HOW WE WORK</span>
+            <h2 class="section-title">THE PAVCON STANDARD</h2>
+        </div>
+        <div class="process-grid">
+            <div class="process-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="process-num">01</div>
+                <div class="process-title">Consultation</div>
+                <p>We visit your site in Harare to assess gradient, soil quality, and drainage requirements.</p>
+            </div>
+            <div class="process-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="process-num">02</div>
+                <div class="process-title">Design & Material</div>
+                <p>Select from our catalogue of premium pavers. We manufacture the materials specifically for your load-bearing needs.</p>
+            </div>
+            <div class="process-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="process-num">03</div>
+                <div class="process-title">Installation</div>
+                <p>Our expert team levels the ground and installs the paving with precision alignment.</p>
+            </div>
+            <div class="process-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="process-num">04</div>
+                <div class="process-title">Handover</div>
+                <p>A final inspection and cleaning before we hand over your transformed space.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="portfolio-section">
+        <div style="padding: 0 5% 40px; display: flex; justify-content: space-between; align-items: end;">
+            <h2 class="section-title" data-aos="fade-right">RECENT <br>PROJECTS</h2>
+            <a href="#contact" style="color: var(--primary); font-weight: 700;">VIEW ALL WORK &rarr;</a>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80">
+                <div class="gallery-overlay">
+                    <h3>BORROWDALE BROOKE</h3>
+                    <p>Residential Driveway</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80">
+                <div class="gallery-overlay">
+                    <h3>GLEN LORNE</h3>
+                    <p>Retaining Wall & Paving</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80">
+                <div class="gallery-overlay">
+                    <h3>MT PLEASANT</h3>
+                    <p>Poolside Renovation</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?auto=format&fit=crop&w=800&q=80">
+                <div class="gallery-overlay">
+                    <h3>AVONDALE</h3>
+                    <p>Commercial Parking</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80">
+                <div class="gallery-overlay">
+                    <h3>CHISIPITE</h3>
+                    <p>Durawall Construction</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80">
+                <div class="gallery-overlay">
+                    <h3>TYNWALD</h3>
+                    <p>Industrial Complex</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="section-header" style="text-align: center;">
+            <span class="section-subtitle">CLIENT VOICES</span>
+            <h2 class="section-title" style="color: var(--white);">TRUSTED BY HARARE</h2>
+        </div>
+        <div class="test-grid">
+            <div class="test-card" data-aos="fade-up">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p style="font-style: italic; opacity: 0.8; line-height: 1.6;">"Pavcon transformed our entrance completely. The quality of the pavers is visibly superior to what we saw elsewhere."</p>
+                <h4 style="margin-top: 20px; font-size: 0.9rem;">- Sarah M., Highlands</h4>
+            </div>
+            <div class="test-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p style="font-style: italic; opacity: 0.8; line-height: 1.6;">"Professional from start to finish. They adhered to the timeline and left the site spotless."</p>
+                <h4 style="margin-top: 20px; font-size: 0.9rem;">- T. Chikowore, Westgate</h4>
+            </div>
+            <div class="test-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p style="font-style: italic; opacity: 0.8; line-height: 1.6;">"The durawall they built is solid and looks modern. Highly recommended for security upgrades."</p>
+                <h4 style="margin-top: 20px; font-size: 0.9rem;">- Eng. D. Moyo, Msasa</h4>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-info" data-aos="fade-right">
+            <span class="section-subtitle">GET IN TOUCH</span>
+            <h2 class="section-title" style="margin-bottom: 30px;">READY TO <br><span style="color: var(--accent)">BUILD?</span></h2>
+            <p><strong>Headquarters:</strong><br>14744 Nkwisi Gardens, Tynwald, Harare.</p>
+            <p><strong>Member of CIFOZ:</strong><br>Ensuring international standards on local ground.</p>
+            
+            <div style="margin-top: 40px; padding-top: 40px; border-top: 1px solid #ccc;">
+                <h4 style="color: var(--accent); margin-bottom: 10px;">Direct Line</h4>
+                <p style="font-size: 1.8rem; font-family: 'Syncopate'; font-weight: 700;">+263 77 240 3722</p>
+                <p style="font-size: 0.9rem; opacity: 0.7;">Available Mon-Sat, 08:00 - 17:00</p>
+            </div>
+        </div>
+
+        <div class="form-box" data-aos="fade-left">
+            <form id="premiumForm">
+                <div class="input-group">
+                    <input type="text" id="name" class="input-field" required>
+                    <label class="input-label">Full Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" class="input-field" required>
+                    <label class="input-label">Email Address</label>
+                </div>
+                <div class="input-group">
+                    <select id="service" class="input-field" style="color: #333;">
+                        <option value="" disabled selected>Select Service Interest</option>
+                        <option value="Driveway Paving">Driveway Paving</option>
+                        <option value="Commercial Paving">Commercial Paving</option>
+                        <option value="Building Construction">Building Construction</option>
+                        <option value="Durawalls">Durawall Security</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <textarea id="message" class="input-field" rows="1" required></textarea>
+                    <label class="input-label">Project Details (Location, Size)</label>
+                </div>
+                <button type="button" onclick="sendToWhatsApp()" class="cta-btn" style="width: 100%; margin-top: 10px;">
+                    Request Consultation
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3 class="logo">PAVCON<span>.</span></h3>
+                <p style="opacity: 0.6; margin-top: 20px; line-height: 1.6; max-width: 350px;">
+                    We manufacture excellence. From the raw brick to the finished masterpiece, Pavcon Industries is Zimbabwe's vertical integration leader in construction.
+                </p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 25px; font-size: 0.9rem;">Quick Links</h4>
+                <a href="#services" class="footer-link">Services</a>
+                <a href="#projects" class="footer-link">Past Projects</a>
+                <a href="#contact" class="footer-link">Get a Quote</a>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 25px; font-size: 0.9rem;">Legal</h4>
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">CIFOZ Certificate</a>
+            </div>
+        </div>
+        <div style="text-align: center; opacity: 0.4; font-size: 0.75rem; letter-spacing: 1px;">
+            &copy; 2026 PAVCON INDUSTRIES ZIMBABWE | DESIGNED FOR EXCELLENCE
+        </div>
+    </footer>
+
+    <a href="https://wa.me/263772403722" class="wa-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // --- 1. PRELOADER LOGIC ---
+        window.addEventListener('load', () => {
+            const loaderBar = document.getElementById('loaderBar');
+            const loader = document.getElementById('loader');
+            
+            // Fill bar
+            loaderBar.style.width = '100%';
+            
+            setTimeout(() => {
+                // Slide up curtain effect
+                loader.style.transform = 'translateY(-100%)';
+            }, 800);
+        });
+
+        // --- 2. SCROLL EFFECTS ---
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const heroImg = document.getElementById('parallaxImg');
+            let scrollPosition = window.pageYOffset;
+
+            // Nav backdrop
+            if(scrollPosition > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+
+            // Parallax Hero
+            if(scrollPosition < window.innerHeight) {
+                heroImg.style.transform = `translateY(${scrollPosition * 0.4}px)`;
+            }
+        });
+
+        // --- 3. INIT AOS ANIMATIONS ---
+        AOS.init({
+            duration: 800,
+            easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
+            once: true,
+            offset: 50
+        });
+
+        // --- 4. WHATSAPP INTEGRATION ---
+        function sendToWhatsApp() {
+            const name = document.getElementById('name').value;
+            const service = document.getElementById('service').value;
+            const msg = document.getElementById('message').value;
+            
+            if(!name || !service) {
+                alert("Please fill in your name and select a service.");
+                return;
+            }
+
+            const text = `*PAVCON PREMIUM INQUIRY*%0A------------------%0A*Client:* ${name}%0A*Interest:* ${service}%0A*Details:* ${msg}%0A------------------%0APlease contact me regarding a quote.`;
+            
+            window.open(`https://wa.me/263772403722?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>
